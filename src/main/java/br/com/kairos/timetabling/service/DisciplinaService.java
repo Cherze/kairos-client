@@ -1,48 +1,34 @@
 package br.com.kairos.timetabling.service;
 
+
 import br.com.kairos.timetabling.dto.DisciplinaDto;
-import br.com.kairos.timetabling.dto.mapper.DisciplinaMapper;
-import br.com.kairos.timetabling.dto.mapper.ProfessorMapper;
-import br.com.kairos.timetabling.exception.DisciplinaJaExisteException;
-import br.com.kairos.timetabling.model.Disciplina;
-import br.com.kairos.timetabling.model.Professor;
-import br.com.kairos.timetabling.repository.DisciplinaRepository;
-import jakarta.enterprise.context.ApplicationScoped;
-
+import java.io.IOException;
 import java.util.List;
-@ApplicationScoped
+
 public class DisciplinaService {
-    private final DisciplinaRepository disciplinaRepository;
+    private final ApiClient apiClient;
 
-    public DisciplinaService(DisciplinaRepository disciplinaRepository) {
-        this.disciplinaRepository = disciplinaRepository;
+    public DisciplinaHttpClient() {
+        this.apiClient = ApiClient.getInstance();
     }
 
-    public Disciplina create(DisciplinaDto disciplinaDto) {
-        Disciplina disciplina = disciplinaRepository.findByName(disciplinaDto.getNome());
-        if(disciplina!=null){
-            throw new DisciplinaJaExisteException("A disciplina " + disciplina.getNome() + " já está cadastrada.");
-        }
-        disciplina = DisciplinaMapper.toEntity(disciplinaDto);
-        disciplinaRepository.persist(disciplina);
-        return disciplina;
+    public List<DisciplinaDto> listarTodas() throws IOException, InterruptedException {
+        return apiClient.doGetList("/disciplinas", DisciplinaDto.class);
     }
 
-    public List<DisciplinaDto> getAll() {
-        return disciplinaRepository.findAll().list().stream().map(DisciplinaMapper::toDto).toList();
+    public DisciplinaDto criar(DisciplinaDto disciplina) throws IOException, InterruptedException {
+        return apiClient.doPost("/disciplinas", disciplina, DisciplinaDto.class);
     }
 
-    public DisciplinaDto getById(long id) {
-        return DisciplinaMapper.toDto(disciplinaRepository.findById(id));
+    public DisciplinaDto atualizar(Long id, DisciplinaDto disciplina) throws IOException, InterruptedException {
+        return apiClient.doPut("/disciplinas/" + id, disciplina, DisciplinaDto.class);
     }
 
-    public Disciplina update(long id, DisciplinaDto disciplinaDto) {
-        Disciplina disciplina = disciplinaRepository.findById(id);
-        DisciplinaMapper.updateDisciplina(disciplinaDto, disciplina);
-        return disciplina;
+    public void deletar(Long id) throws IOException, InterruptedException {
+        apiClient.doDelete("/disciplinas/" + id);
     }
 
-    public void delete(long id) {
-        disciplinaRepository.deleteById(id);
+    public List<DisciplinaDto> buscarPorProfessor(Long professorId) throws IOException, InterruptedException {
+        return apiClient.doGetList("/disciplinas/professor/" + professorId, DisciplinaDto.class);
     }
 }

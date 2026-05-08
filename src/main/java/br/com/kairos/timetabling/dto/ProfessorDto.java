@@ -9,11 +9,8 @@ import java.util.List;
 
 public class ProfessorDto {
 
-    @Column(nullable = false)
     public String nome;
-    @Column(nullable = false)
     public Integer[] disponibilidade;
-    @ManyToMany(mappedBy = "professor")
     public List<Disciplina> disciplinas = new ArrayList<>();
 
 

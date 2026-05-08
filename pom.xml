@@ -15,13 +15,7 @@
     </properties>
 
     <dependencies>
-        <!-- HTTP Client para chamadas REST -->
-        <dependency>
-            <groupId>com.squareup.okhttp3</groupId>
-            <artifactId>okhttp</artifactId>
-        </dependency>
-
-        <!-- JSON Processing -->
+       <!-- JSON Processing -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>

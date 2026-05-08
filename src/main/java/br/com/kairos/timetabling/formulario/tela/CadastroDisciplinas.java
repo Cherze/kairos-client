@@ -6,7 +6,7 @@ package br.com.kairos.timetabling.formulario.tela;
 import javax.swing.JColorChooser;
 
 import br.com.kairos.timetabling.controle.ControleHorario;
-import br.com.kairos.timetabling.model.*;
+import br.com.kairos.timetabling.dto.*;
 import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
 import java.util.*;
@@ -17,11 +17,11 @@ import javax.swing.LayoutStyle;
 public class CadastroDisciplinas extends javax.swing.JDialog{
     DefaultListModel<String> modelListaProfessor;
     DefaultListModel<String> modelListaTurmas;
-    Professor professor;
+    ProfessorDto professor;
     TreeMap professores;
     ControleHorario cHorario;
     boolean alterarDisciplina=false;
-    Disciplina disciplinaASerAlterada;
+    DisciplinaDto disciplinaASerAlterada;
     int count=0;
     
     public CadastroDisciplinas(ControleHorario controle) {
@@ -49,7 +49,7 @@ public class CadastroDisciplinas extends javax.swing.JDialog{
         professores=cHorario.getTodosProfessores();
         Iterator indiceTree=professores.keySet().iterator();
         while(indiceTree.hasNext()){
-            professor=(Professor)professores.get(indiceTree.next());
+            professor=(ProfessorDto)professores.get(indiceTree.next());
             if(!modelListaProfessor.contains(professor.getNome())){
                 modelListaProfessor.addElement(professor.getNome());
             }
@@ -59,7 +59,7 @@ public class CadastroDisciplinas extends javax.swing.JDialog{
         
         jTextFieldNomeDisciplina.grabFocus();
     }
-    public CadastroDisciplinas(ControleHorario controle, Disciplina materia) {
+    public CadastroDisciplinas(ControleHorario controle, DisciplinaDto materia) {
         initComponents();
         alterarDisciplina=true;
         disciplinaASerAlterada=materia;
@@ -86,7 +86,7 @@ public class CadastroDisciplinas extends javax.swing.JDialog{
         professores=cHorario.getTodosProfessores();
         Iterator indiceTree=professores.keySet().iterator();
         while(indiceTree.hasNext()){
-            professor=(Professor)professores.get(indiceTree.next());
+            professor=(ProfessorDto)professores.get(indiceTree.next());
             if(!modelListaProfessor.contains(professor.getNome())){
                 modelListaProfessor.addElement(professor.getNome());
             }
@@ -412,7 +412,7 @@ public class CadastroDisciplinas extends javax.swing.JDialog{
                 JOptionPane.showMessageDialog(this,"Escolha uma turma para a disciplina.","Mensagem",1,new javax.swing.ImageIcon(getClass().getResource("/timetabling/formulario/icones/pare.png")));
             }else{
                 try{
-                    Disciplina disciplina = new Disciplina(jTextFieldNomeDisciplina.getText(),
+                    DisciplinaDto disciplina = new DisciplinaDto(jTextFieldNomeDisciplina.getText(),
                             jTextFieldSiglaDisciplina.getText(),
                             prof,
                             jTextFieldCargaHorariaDisciplina.getText(),
